@@ -278,7 +278,7 @@ Multiple entries in the `"curves"` array usually SHOULD NOT have overlapping axe
 }
 ```
 
-These shapes are not generally expected to be supported by physics engines, but show the flexibility of the G4MF general shape type.
+These shapes are not expected to be supported by all physics engines, but show the flexibility of the G4MF general shape type.
 
 Even more advanced curves can be created by extending the items in the `"curves"` array with a G4MF extension.
 
