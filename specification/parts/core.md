@@ -61,11 +61,11 @@ Additionally, names are RECOMMENDED to be unique in a case-insensitive manner. T
 
 Note that within a G4MF file, items are referred to by index in a specification-defined array (see [Integer Index Identifiers](#integer-index-identifiers)), ensuring that internal references are compact, efficient, and always refer to the correct data type. For example, this design makes it impossible for a mesh's `"material"` property to refer to a node, mesh, texture, or any other non-material item. However, indices are likely to change across file edits; therefore, unique names provide a way for external references to refer to items in a more stable way.
 
-All names in a G4MF file MUST NOT contain the following characters: `"`, `#`, `*`, `.`, `:`, `|`, `?`, `@`, `<`, `>`, `{`, `}`, `[`, `]`, `/`, literal `\`, and literal `%`. Rationale:
+All names in a G4MF file MUST NOT contain the following characters: `"`, `#`, `*`, `.`, `,`, `:`, `|`, `?`, `@`, `<`, `>`, `{`, `}`, `[`, `]`, `/`, literal `\`, and literal `%`. Rationale:
 
 - The character `\` is reserved as the JSON escape character and may be used for escaping characters, and the character `%` is reserved for URI percent encoding, but names MUST NOT contain literal backslashes or literal percent signs as standalone characters in the decoded string.
 - The characters `{}[]/` are reserved for use in JSON pointer paths, and are therefore disallowed in G4MF names.
-- The characters `"#.:@` are reserved for use in runtime-determined path syntaxes and selectors across many programming languages and contexts, and are therefore disallowed in G4MF names.
+- The characters `"#.,:@` are reserved for use in runtime-determined path syntaxes, selectors, and separators across many programming languages and contexts, and are therefore disallowed in G4MF names.
 - The characters `"*:|?<>/` and literal backslashes are forbidden due to restrictions in file systems and shells, which would otherwise be problematic when attempting to extract the contents of a G4MF file into separate files, and are therefore disallowed in G4MF names.
 - These characters are forbidden in ALL names to avoid ambiguity and potential parsing issues when names are used in any of these contexts.
 
